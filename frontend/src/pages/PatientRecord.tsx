@@ -34,11 +34,13 @@ function PatientRecordPage({ id, me }: { id: string; me: Me }) {
       </div>
 
       <dl className="details">
+        <dt>Age</dt><dd>{patient.age}</dd>
         <dt>Date of birth</dt><dd>{formatDate(patient.dateOfBirth)}</dd>
         <dt>Sex</dt><dd>{patient.sex}</dd>
         <dt>Phone</dt><dd>{patient.phone || "-"}</dd>
         <dt>Email</dt><dd>{patient.email || "-"}</dd>
         <dt>Address</dt><dd>{patient.address || "-"}</dd>
+        <dt>Previous visits</dt><dd>{patient.visitCount}</dd>
       </dl>
 
       {adding && (

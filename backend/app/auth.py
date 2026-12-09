@@ -12,6 +12,7 @@ from .database import get_db
 from .models import Doctor, Patient, User, utcnow
 
 router = APIRouter(prefix="/auth")
+DEV_AUTH_ENABLED = os.getenv("DEV_AUTH_ENABLED") == "1"
 
 oauth = OAuth()
 oauth.register(
@@ -40,6 +41,41 @@ async def login(request: Request, role: str = "doctor"):
         raise HTTPException(status_code=400, detail="Role must be doctor or patient")
     request.session["login_as"] = role
     return await oauth.google.authorize_redirect(request, request.url_for("callback"))
+
+
+@router.get("/config")
+def auth_config():
+    return {"devLoginEnabled": DEV_AUTH_ENABLED}
+
+
+@router.post("/dev-login")
+def dev_login(request: Request, role: str, db: Session = Depends(get_db)):
+    if not DEV_AUTH_ENABLED:
+        raise HTTPException(status_code=404, detail="Not found")
+    if role not in ("doctor", "patient"):
+        raise HTTPException(status_code=400, detail="Role must be doctor or patient")
+
+    if role == "doctor":
+        profile = db.scalar(select(Doctor).order_by(Doctor.email))
+    else:
+        profile = db.scalar(select(Patient).order_by(Patient.patient_number))
+    if profile is None:
+        raise HTTPException(status_code=503, detail="No sample account is available")
+
+    user = db.scalar(select(User).where(User.email == profile.email))
+    if user is None:
+        name = profile.name if role == "doctor" else f"{profile.first_name} {profile.last_name}"
+        user = User(email=profile.email, name=name)
+        db.add(user)
+        db.flush()
+    user.last_login = utcnow()
+    profile.user_id = user.id
+    db.commit()
+
+    request.session.clear()
+    request.session["user_id"] = user.id
+    request.session["role"] = role
+    return RedirectResponse("/", status_code=303)
 
 
 @router.get("/callback")

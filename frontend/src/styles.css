@@ -103,6 +103,14 @@ h2 {
     text-decoration: none;
 }
 
+.choice button {
+    margin-top: 16px;
+}
+
+.choice span {
+    display: block;
+}
+
 .choice:hover {
     border-color: var(--action);
 }
@@ -194,6 +202,11 @@ td {
 th {
     font-weight: 600;
     color: var(--muted);
+}
+
+.patient-address {
+    max-width: 240px;
+    overflow-wrap: anywhere;
 }
 
 .details {
@@ -308,9 +321,7 @@ th {
     }
 
     th:nth-child(4),
-    td:nth-child(4),
-    th:nth-child(5),
-    td:nth-child(5) {
+    td:nth-child(4) {
         display: none;
     }
 }

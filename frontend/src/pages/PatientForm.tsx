@@ -49,6 +49,7 @@ function PatientForm({ onCancel }: { onCancel: () => void }) {
   return (
     <form className="card" onSubmit={submit} noValidate>
       <h2>New patient</h2>
+      <p className="muted">Search the directory by patient ID, name, or phone first to avoid creating a second chart for a returning patient.</p>
       <div className="fields">
         <Field label="First name" name="first_name" errors={errors} />
         <Field label="Last name" name="last_name" errors={errors} />

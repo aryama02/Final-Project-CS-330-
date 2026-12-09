@@ -14,6 +14,7 @@
 | audit_logs | Which user viewed or created which record, and when |
 
 A patient's history is their encounters joined with the doctor who wrote each one and the diagnoses, prescriptions and referrals from that visit.
+Age is calculated from date of birth. The doctor directory shows contact details and whether a patient has previous visits, so staff can search for the existing patient ID before creating a new chart.
 
 ## Who can do what
 
@@ -28,7 +29,7 @@ A patient's history is their encounters joined with the doctor who wrote each on
 | GET | `/auth/login?role=doctor` or `role=patient` | anyone |
 | GET | `/auth/logout` | anyone |
 | GET | `/api/me` | logged in |
-| GET | `/api/patients?q=` | doctor |
+| GET | `/api/patients?q=` | doctor (search by patient ID, name or phone; includes age, address and prior-visit count) |
 | POST | `/api/patients` | doctor |
 | GET | `/api/patients/{id}` | doctor, or that patient |
 | POST | `/api/patients/{id}/encounters` | doctor |

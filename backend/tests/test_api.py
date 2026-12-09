@@ -1,4 +1,5 @@
 import os
+from datetime import date
 
 os.environ["DATABASE_URL"] = "sqlite:///:memory:"
 
@@ -6,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
+from app import auth
 from app.auth import Viewer, get_viewer
 from app.database import SessionLocal
 from app.main import app
@@ -45,10 +47,57 @@ def test_login_required(client):
     assert client.get("/api/me").json()["detail"] == "Please log in"
 
 
+def test_dev_login_is_disabled_unless_enabled(client, monkeypatch):
+    log_out()
+    monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", False)
+    assert client.get("/auth/config").json() == {"devLoginEnabled": False}
+    assert client.post("/auth/dev-login?role=doctor").status_code == 404
+
+
+def test_dev_login_uses_a_seeded_account(client, monkeypatch):
+    log_out()
+    monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", True)
+    assert client.get("/auth/config").json() == {"devLoginEnabled": True}
+    response = client.post("/auth/dev-login?role=doctor", follow_redirects=False)
+    assert response.status_code == 303
+    assert response.headers["location"] == "/"
+    assert client.get("/api/me").json()["role"] == "doctor"
+    log_out()
+
+
+def test_dev_patient_login_is_limited_to_own_record(client, monkeypatch):
+    log_out()
+    monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", True)
+    response = client.post("/auth/dev-login?role=patient", follow_redirects=False)
+    assert response.status_code == 303
+    me = client.get("/api/me").json()
+    assert me["role"] == "patient"
+    assert client.get(f"/api/patients/{me['patientId']}").status_code == 200
+    assert client.get("/api/patients").status_code == 403
+    log_out()
+
+
 def test_doctor_search_by_patient_number(client):
     log_in_as("doctor")
     found = client.get("/api/patients", params={"q": "MC-000007"}).json()
     assert [p["patientNumber"] for p in found] == ["MC-000007"]
+
+
+def test_patient_directory_shows_demographics_and_prior_visits(client):
+    log_in_as("doctor")
+    patient = client.get("/api/patients", params={"q": "MC-000001"}).json()[0]
+    born = date.fromisoformat(patient["dateOfBirth"])
+    today = date.today()
+    expected_age = today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+
+    assert patient["age"] == expected_age
+    assert patient["address"]
+    assert patient["phone"]
+
+    record = client.get(f"/api/patients/{patient['id']}").json()
+    assert patient["visitCount"] == len(record["encounters"])
+    assert patient["visitCount"] > 0
+    assert client.get("/api/patients", params={"q": patient["phone"]}).json()[0]["id"] == patient["id"]
 
 
 def test_new_patient_validation(client):
@@ -62,6 +111,7 @@ def test_new_patient_validation(client):
                                               "date_of_birth": "1990-01-01", "sex": "Female"})
     assert good.status_code == 201
     assert good.json()["patientNumber"] == "MC-000051"
+    assert good.json()["visitCount"] == 0
 
 
 def test_visit_shows_in_history(client):

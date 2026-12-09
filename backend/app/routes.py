@@ -1,3 +1,5 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session, selectinload
@@ -14,15 +16,22 @@ def audit(db: Session, viewer: Viewer, action: str, entity_type: str, entity_id:
     db.add(AuditLog(user_id=viewer.user.id, action=action, entity_type=entity_type, entity_id=entity_id))
 
 
-def patient_summary(patient: Patient) -> dict:
+def patient_summary(patient: Patient, visit_count: int = 0) -> dict:
+    today = date.today()
+    age = today.year - patient.date_of_birth.year
+    if (today.month, today.day) < (patient.date_of_birth.month, patient.date_of_birth.day):
+        age -= 1
     return {
         "id": patient.id,
         "patientNumber": patient.patient_number,
         "firstName": patient.first_name,
         "lastName": patient.last_name,
         "dateOfBirth": patient.date_of_birth.isoformat(),
+        "age": age,
         "sex": patient.sex,
         "phone": patient.phone,
+        "address": patient.address,
+        "visitCount": visit_count,
         "status": patient.status.value,
     }
 
@@ -68,13 +77,25 @@ def departments():
 
 @router.get("/patients")
 def list_patients(q: str = "", viewer: Viewer = Depends(get_doctor), db: Session = Depends(get_db)):
-    query = select(Patient).order_by(Patient.last_name, Patient.first_name)
+    visit_count = (
+        select(func.count(Encounter.id))
+        .where(Encounter.patient_id == Patient.id)
+        .correlate(Patient)
+        .scalar_subquery()
+    )
+    query = select(Patient, visit_count).order_by(Patient.last_name, Patient.first_name)
     q = q.strip()
     if q:
         pattern = f"%{q}%"
         full_name = Patient.first_name + " " + Patient.last_name
-        query = query.where(or_(Patient.patient_number.ilike(pattern), full_name.ilike(pattern)))
-    return [patient_summary(p) for p in db.scalars(query.limit(100))]
+        reverse_name = Patient.last_name + " " + Patient.first_name
+        query = query.where(or_(
+            Patient.patient_number.ilike(pattern),
+            full_name.ilike(pattern),
+            reverse_name.ilike(pattern),
+            Patient.phone.ilike(pattern),
+        ))
+    return [patient_summary(patient, count) for patient, count in db.execute(query.limit(100))]
 
 
 @router.post("/patients", status_code=201)
@@ -109,9 +130,8 @@ def get_patient(patient_id: str, viewer: Viewer = Depends(get_viewer), db: Sessi
     audit(db, viewer, "view", "patient", patient.id)
     db.commit()
     return {
-        **patient_summary(patient),
+        **patient_summary(patient, len(patient.encounters)),
         "email": patient.email,
-        "address": patient.address,
         "encounters": [encounter_json(e) for e in patient.encounters],
     }
 

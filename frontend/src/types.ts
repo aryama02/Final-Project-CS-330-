@@ -13,8 +13,11 @@ export type PatientSummary = {
   firstName: string;
   lastName: string;
   dateOfBirth: string;
+  age: number;
   sex: string;
   phone: string;
+  address: string;
+  visitCount: number;
   status: string;
 };
 
