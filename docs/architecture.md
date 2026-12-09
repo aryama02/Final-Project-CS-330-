@@ -1,19 +1,36 @@
-# MediCore prototype architecture
+# How MediCore is put together
 
-MediCore uses a modular FastAPI backend and a React/TypeScript Vite frontend.
+## Tables
 
-## Persistence
+| Table | What it holds |
+|---|---|
+| users | Google accounts that have logged in |
+| doctors | Name, email, department and title. Linked to a user after their first login |
+| patients | Patient ID like MC-000012, personal details, status. Linked to a user if the patient logs in |
+| encounters | One visit: patient, doctor, department, date, symptoms, notes |
+| diagnoses | Diagnoses made during a visit |
+| prescriptions | Medication, dosage, frequency and duration from a visit |
+| referrals | Referral from a visit to another department |
+| audit_logs | Which user viewed or created which record, and when |
 
-- `patients` is the permanent patient identity.
-- `encounters` belong to one patient.
-- `diagnoses`, `prescriptions`, and `referrals` preserve the source encounter.
-- `audit_logs` records access and modification events.
-- SQLite is the local-development default. Set `DATABASE_URL` to a PostgreSQL URL for container or shared deployment.
+A patient's history is their encounters joined with the doctor who wrote each one and the diagnoses, prescriptions and referrals from that visit.
 
-## API conventions
+## Who can do what
 
-- JSON request and response bodies
-- Resource routes under `/api`
-- Pydantic validation for create operations
-- HTTP `201` for created resources and `404` for missing resources
-- FastAPI OpenAPI documentation at `/docs`
+- Doctors can list, search and register patients, open any record and add visits.
+- Patients can only open their own record.
+- Everything under `/api` needs a login, except `/api/health` and `/api/departments`.
+
+## API
+
+| Method | Path | Who |
+|---|---|---|
+| GET | `/auth/login?role=doctor` or `role=patient` | anyone |
+| GET | `/auth/logout` | anyone |
+| GET | `/api/me` | logged in |
+| GET | `/api/patients?q=` | doctor |
+| POST | `/api/patients` | doctor |
+| GET | `/api/patients/{id}` | doctor, or that patient |
+| POST | `/api/patients/{id}/encounters` | doctor |
+
+Errors come back as `{"detail": "..."}` with 401, 403, 404 or 422.
