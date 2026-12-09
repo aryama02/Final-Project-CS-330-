@@ -31,20 +31,20 @@ function App() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p className="page">Loading...</p>;
+  if (loading) return <p className="page muted">Loading...</p>;
   if (error) return <p className="page error">{error}</p>;
   if (!me) return <Home />;
 
   return (
     <>
       <header className="topbar">
-        <a className="brand" href="#/">MediCore</a>
-        <div className="who">
-          {me.picture && <img src={me.picture} alt="" />}
-          <span>
-            {me.doctor ? `${me.doctor.name}, ${me.doctor.department}` : me.name}
-          </span>
-          <a href="/auth/logout">Log out</a>
+        <div className="bar">
+          <a className="wordmark" href="#/">medicore</a>
+          <div className="who">
+            {me.picture && <img src={me.picture} alt="" />}
+            <span>{me.doctor ? me.doctor.name : me.name}</span>
+            <a className="button outline small" href="/auth/logout">Log out</a>
+          </div>
         </div>
       </header>
       <main className="page">{route(path, me)}</main>
@@ -60,6 +60,7 @@ function route(path: string, me: Me) {
   }
   return (
     <section>
+      <p className="eyebrow">404</p>
       <h1>Page not found</h1>
       <p><a href="#/">Back to the start</a></p>
     </section>

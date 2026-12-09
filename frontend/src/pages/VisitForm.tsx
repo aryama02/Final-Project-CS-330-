@@ -88,8 +88,8 @@ function VisitForm({ patientId, department, onCancel, onSaved }:
       </div>
       {serverError && <p className="error">{serverError}</p>}
       <div className="actions">
-        <button type="submit" disabled={saving}>{saving ? "Saving..." : "Save visit"}</button>
-        <button type="button" className="plain" onClick={onCancel}>Cancel</button>
+        <button className="button" type="submit" disabled={saving}>{saving ? "Saving..." : "Save visit"}</button>
+        <button type="button" className="button outline" onClick={onCancel}>Cancel</button>
       </div>
     </form>
   );
