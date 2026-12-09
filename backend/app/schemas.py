@@ -1,45 +1,94 @@
-from datetime import datetime
-from typing import Optional
+from datetime import date
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+DEPARTMENTS = [
+    "Emergency",
+    "General Medicine",
+    "Cardiology",
+    "Neurology",
+    "Orthopedics",
+    "Dermatology",
+    "Radiology",
+]
+
+EMAIL_PATTERN = r"^$|^[^@\s]+@[^@\s]+\.[^@\s]+$"
+PHONE_PATTERN = r"^$|^[0-9+()\-. ]{7,20}$"
 
 
 class PatientCreate(BaseModel):
     first_name: str = Field(min_length=1, max_length=80)
     last_name: str = Field(min_length=1, max_length=80)
-    date_of_birth: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
-    sex: str = Field(min_length=1, max_length=20)
-    phone: str = ""
-    email: str = ""
-    status: str = "active"
+    date_of_birth: date
+    sex: str
+    phone: str = Field(default="", pattern=PHONE_PATTERN)
+    email: str = Field(default="", max_length=120, pattern=EMAIL_PATTERN)
+    address: str = Field(default="", max_length=200)
+
+    @field_validator("first_name", "last_name", "phone", "email", "address", mode="before")
+    @classmethod
+    def strip(cls, value):
+        return value.strip() if isinstance(value, str) else value
+
+    @field_validator("first_name", "last_name")
+    @classmethod
+    def not_blank(cls, value):
+        if not value:
+            raise ValueError("cannot be empty")
+        return value
+
+    @field_validator("date_of_birth")
+    @classmethod
+    def not_in_future(cls, value):
+        if value > date.today():
+            raise ValueError("cannot be in the future")
+        return value
+
+    @field_validator("sex")
+    @classmethod
+    def known_sex(cls, value):
+        if value not in ("Female", "Male", "Other"):
+            raise ValueError("must be Female, Male or Other")
+        return value
 
 
 class DiagnosisCreate(BaseModel):
-    code: str = Field(min_length=1, max_length=20)
+    code: str = Field(default="", max_length=20)
     description: str = Field(min_length=1)
-    author: str = Field(min_length=1, max_length=120)
-    department: str = Field(min_length=1, max_length=80)
 
 
 class PrescriptionCreate(BaseModel):
     medication: str = Field(min_length=1, max_length=120)
     dosage: str = Field(min_length=1, max_length=80)
     frequency: str = Field(min_length=1, max_length=80)
-    duration: str = Field(min_length=1, max_length=80)
-    prescriber: str = Field(min_length=1, max_length=120)
+    duration: str = Field(default="", max_length=80)
 
 
 class ReferralCreate(BaseModel):
-    receiving_department: str = Field(min_length=1, max_length=80)
+    department: str
     reason: str = Field(min_length=1)
-    referred_by: str = Field(min_length=1, max_length=120)
+
+    @field_validator("department")
+    @classmethod
+    def known_department(cls, value):
+        if value not in DEPARTMENTS:
+            raise ValueError("is not a department")
+        return value
 
 
 class EncounterCreate(BaseModel):
-    department: str = Field(min_length=1, max_length=80)
-    encounter_type: str = Field(min_length=1, max_length=40)
-    author: str = Field(min_length=1, max_length=120)
-    reason: str = Field(min_length=1)
-    diagnoses: list[DiagnosisCreate] = []
-    prescriptions: list[PrescriptionCreate] = []
-    referrals: list[ReferralCreate] = []
+    symptoms: str = Field(min_length=3)
+    notes: str = ""
+    diagnoses: list[DiagnosisCreate] = Field(default=[], max_length=5)
+    prescriptions: list[PrescriptionCreate] = Field(default=[], max_length=5)
+    referrals: list[ReferralCreate] = Field(default=[], max_length=3)
+
+    @model_validator(mode="before")
+    @classmethod
+    def strip_text(cls, data):
+        # spaces only should count as empty
+        if isinstance(data, dict):
+            for key in ("symptoms", "notes"):
+                if isinstance(data.get(key), str):
+                    data[key] = data[key].strip()
+        return data

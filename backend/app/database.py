@@ -1,11 +1,19 @@
 import os
 
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./medicore.db")
+
+# some hosts give postgres:// but sqlalchemy wants the driver name
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1)
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg://", 1)
 
 if DATABASE_URL.startswith("sqlite"):
     connect_args = {"check_same_thread": False}
@@ -14,7 +22,7 @@ else:
     connect_args = {}
     poolclass = None
 
-engine = create_engine(DATABASE_URL, connect_args=connect_args, poolclass=poolclass)
+engine = create_engine(DATABASE_URL, connect_args=connect_args, poolclass=poolclass, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
