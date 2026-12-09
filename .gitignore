@@ -1,0 +1,15 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.db
+.env
+
+# node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# built frontend copied in by the dockerfile
+backend/static/
