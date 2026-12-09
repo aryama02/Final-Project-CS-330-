@@ -107,6 +107,19 @@ h2 {
     margin-top: 16px;
 }
 
+.choice label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.choice input {
+    width: 100%;
+}
+
 .choice span {
     display: block;
 }

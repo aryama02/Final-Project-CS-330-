@@ -50,17 +50,27 @@ def test_login_required(client):
 def test_dev_login_is_disabled_unless_enabled(client, monkeypatch):
     log_out()
     monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", False)
-    assert client.get("/auth/config").json() == {"devLoginEnabled": False}
-    assert client.post("/auth/dev-login?role=doctor").status_code == 404
+    assert client.get("/auth/config").json()["devLoginEnabled"] is False
+    assert client.post("/auth/dev-login", json={"role": "doctor"}).status_code == 404
 
 
 def test_dev_login_uses_a_seeded_account(client, monkeypatch):
     log_out()
     monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", True)
-    assert client.get("/auth/config").json() == {"devLoginEnabled": True}
-    response = client.post("/auth/dev-login?role=doctor", follow_redirects=False)
-    assert response.status_code == 303
-    assert response.headers["location"] == "/"
+    monkeypatch.setattr(auth, "DEV_AUTH_PASSWORD", "test-password")
+    config = client.get("/auth/config").json()
+    assert config["devLoginEnabled"] is True
+    assert config["doctors"]
+    email = config["doctors"][0]["email"]
+
+    bad_password = client.post("/auth/dev-login", json={
+        "role": "doctor", "email": email, "password": "wrong",
+    })
+    assert bad_password.status_code == 401
+    response = client.post("/auth/dev-login", json={
+        "role": "doctor", "email": email, "password": "test-password",
+    })
+    assert response.status_code == 200
     assert client.get("/api/me").json()["role"] == "doctor"
     log_out()
 
@@ -68,8 +78,9 @@ def test_dev_login_uses_a_seeded_account(client, monkeypatch):
 def test_dev_patient_login_is_limited_to_own_record(client, monkeypatch):
     log_out()
     monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", True)
-    response = client.post("/auth/dev-login?role=patient", follow_redirects=False)
-    assert response.status_code == 303
+    monkeypatch.setattr(auth, "DEV_AUTH_PASSWORD", "test-password")
+    response = client.post("/auth/dev-login", json={"role": "patient"})
+    assert response.status_code == 200
     me = client.get("/api/me").json()
     assert me["role"] == "patient"
     assert client.get(f"/api/patients/{me['patientId']}").status_code == 200

@@ -1,4 +1,5 @@
 import os
+import secrets
 from dataclasses import dataclass
 from typing import Optional
 
@@ -10,9 +11,15 @@ from sqlalchemy.orm import Session
 
 from .database import get_db
 from .models import Doctor, Patient, User, utcnow
+from .schemas import DevLogin
 
 router = APIRouter(prefix="/auth")
-DEV_AUTH_ENABLED = os.getenv("DEV_AUTH_ENABLED") == "1"
+DEV_AUTH_PASSWORD = os.getenv("DEV_AUTH_PASSWORD", "")
+DEV_AUTH_ENABLED = (
+    os.getenv("DEV_AUTH_ENABLED") == "1"
+    and bool(DEV_AUTH_PASSWORD)
+    and os.getenv("HTTPS_ONLY") != "1"
+)
 
 oauth = OAuth()
 oauth.register(
@@ -44,19 +51,26 @@ async def login(request: Request, role: str = "doctor"):
 
 
 @router.get("/config")
-def auth_config():
-    return {"devLoginEnabled": DEV_AUTH_ENABLED}
+def auth_config(db: Session = Depends(get_db)):
+    doctors = []
+    if DEV_AUTH_ENABLED:
+        doctors = [
+            {"email": doctor.email, "name": doctor.name, "department": doctor.department}
+            for doctor in db.scalars(select(Doctor).order_by(Doctor.name))
+        ]
+    return {"devLoginEnabled": DEV_AUTH_ENABLED, "doctors": doctors}
 
 
 @router.post("/dev-login")
-def dev_login(request: Request, role: str, db: Session = Depends(get_db)):
+def dev_login(payload: DevLogin, request: Request, db: Session = Depends(get_db)):
     if not DEV_AUTH_ENABLED:
         raise HTTPException(status_code=404, detail="Not found")
-    if role not in ("doctor", "patient"):
-        raise HTTPException(status_code=400, detail="Role must be doctor or patient")
 
-    if role == "doctor":
-        profile = db.scalar(select(Doctor).order_by(Doctor.email))
+    if payload.role == "doctor":
+        password_matches = secrets.compare_digest(payload.password, DEV_AUTH_PASSWORD)
+        profile = db.scalar(select(Doctor).where(Doctor.email == payload.email))
+        if not password_matches or profile is None:
+            raise HTTPException(status_code=401, detail="Invalid doctor email or demo password")
     else:
         profile = db.scalar(select(Patient).order_by(Patient.patient_number))
     if profile is None:
@@ -64,7 +78,7 @@ def dev_login(request: Request, role: str, db: Session = Depends(get_db)):
 
     user = db.scalar(select(User).where(User.email == profile.email))
     if user is None:
-        name = profile.name if role == "doctor" else f"{profile.first_name} {profile.last_name}"
+        name = profile.name if payload.role == "doctor" else f"{profile.first_name} {profile.last_name}"
         user = User(email=profile.email, name=name)
         db.add(user)
         db.flush()
@@ -74,8 +88,8 @@ def dev_login(request: Request, role: str, db: Session = Depends(get_db)):
 
     request.session.clear()
     request.session["user_id"] = user.id
-    request.session["role"] = role
-    return RedirectResponse("/", status_code=303)
+    request.session["role"] = payload.role
+    return {"ok": True}
 
 
 @router.get("/callback")

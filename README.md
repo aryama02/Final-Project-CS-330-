@@ -48,7 +48,7 @@ npm run dev
 
 Then open http://localhost:5173. The frontend sends `/api` and `/auth` requests to the backend.
 
-For local testing without Google OAuth, set `DEV_AUTH_ENABLED=1` in `backend/.env` and restart the backend. The home page will offer temporary demo doctor and patient accounts using the sample data. Keep this disabled outside local development; Google login remains available when the flag is off.
+For local testing without Google OAuth, set `DEV_AUTH_ENABLED=1` and `DEV_AUTH_PASSWORD=local-demo-only` in `backend/.env`, then restart the backend. The home page will let you choose a sample doctor by email and sign in with that local demo password. This password is not your email password. Keep demo auth disabled outside local development; Google login remains available when the flag is off.
 
 To start over with fresh sample data, delete `backend/medicore.db` and start the backend again.
 

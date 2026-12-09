@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -14,6 +15,17 @@ DEPARTMENTS = [
 
 EMAIL_PATTERN = r"^$|^[^@\s]+@[^@\s]+\.[^@\s]+$"
 PHONE_PATTERN = r"^$|^[0-9+()\-. ]{7,20}$"
+
+
+class DevLogin(BaseModel):
+    role: Literal["doctor", "patient"]
+    email: str = Field(default="", max_length=120, pattern=EMAIL_PATTERN)
+    password: str = Field(default="", max_length=256)
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def normalize_email(cls, value):
+        return value.strip().lower() if isinstance(value, str) else value
 
 
 class PatientCreate(BaseModel):
