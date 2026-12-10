@@ -55,78 +55,92 @@ function Home() {
   }
 
   return (
-    <main className="page home">
-      <h1>MediCore</h1>
-      <p>One medical history for each patient, shared by every department in the hospital.</p>
-
-      {error && <p className="error">{errors[error] ?? "Something went wrong, please try again."}</p>}
-
-      {configError && <p className="error">{configError}</p>}
-      {devLoginEnabled === null && !configError ? <p className="muted">Loading sign-in options...</p> : (
-        <div className="choices">
-          {devLoginEnabled ? (
-            <>
-              <form className="choice" onSubmit={loginAsDoctor}>
-                <strong>I am a doctor</strong>
-                <span>Sign in as a doctor to search patients, read history, and record visits.</span>
-                <label>
-                  Doctor email
-                  <input
-                    type="email"
-                    list="demo-doctor-emails"
-                    value={doctorEmail}
-                    onChange={(event) => setDoctorEmail(event.target.value)}
-                    required
-                  />
-                  <datalist id="demo-doctor-emails">
-                    {doctors.map((doctor) => (
-                      <option key={doctor.email} value={doctor.email}>
-                        {doctor.name} · {doctor.department}
-                      </option>
-                    ))}
-                  </datalist>
-                </label>
-                <label>
-                  Local demo password
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    autoComplete="current-password"
-                    required
-                  />
-                </label>
-                {loginError && <small className="error">{loginError}</small>}
-                <button type="submit" disabled={loggingIn || doctors.length === 0}>
-                  {loggingIn ? "Signing in..." : "Sign in as doctor"}
-                </button>
-              </form>
-              <div className="choice">
-                <strong>I am a patient</strong>
-                <span>See the sample patient's own visits, diagnoses, and medication.</span>
-                {loginError && <small className="error">{loginError}</small>}
-                <button type="button" onClick={loginAsPatient} disabled={loggingIn}>
-                  Continue as demo patient
-                </button>
-              </div>
-            </>
-          ) : (
-            (["doctor", "patient"] as const).map((role) => (
-              <a className="choice" href={`/auth/login?role=${role}`} key={role}>
-                <strong>I am a {role}</strong>
-                <span>{role === "doctor"
-                  ? "Search patients, read their history and record visits"
-                  : "See your own visits, diagnoses and medication"}</span>
-              </a>
-            ))
-          )}
+    <>
+      <header className="topbar">
+        <div className="bar">
+          <span className="wordmark">medicore</span>
         </div>
-      )}
-      <p className="muted">
-        {devLoginEnabled ? "Local demo only. Use the local demo password, not your email account password."
-          : "Both log in with Google. All patient data here is made up."}
-      </p>
-    </main>
+      </header>
+
+      <main className="page home">
+        <p className="eyebrow">Hospital records</p>
+        <h1>One medical history for every patient.</h1>
+        <p className="lede">
+          Every department writes to the same record, so the next doctor sees what the last one found.
+        </p>
+
+        {error && <p className="error">{errors[error] ?? "Something went wrong, please try again."}</p>}
+        {configError && <p className="error">{configError}</p>}
+
+        {devLoginEnabled === null && !configError ? <p className="note">Loading sign-in options...</p> : (
+          <div className="choices">
+            {devLoginEnabled ? (
+              <>
+                <form className="choice" onSubmit={loginAsDoctor}>
+                  <span className="eyebrow">Doctor</span>
+                  <strong>Sign in as a doctor</strong>
+                  <span>Search patients, read their history and record visits.</span>
+                  <label>
+                    Doctor email
+                    <input
+                      type="email"
+                      list="demo-doctor-emails"
+                      value={doctorEmail}
+                      onChange={(event) => setDoctorEmail(event.target.value)}
+                      required
+                    />
+                    <datalist id="demo-doctor-emails">
+                      {doctors.map((doctor) => (
+                        <option key={doctor.email} value={doctor.email}>
+                          {doctor.name} · {doctor.department}
+                        </option>
+                      ))}
+                    </datalist>
+                  </label>
+                  <label>
+                    Local demo password
+                    <input
+                      type="password"
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                      autoComplete="current-password"
+                      required
+                    />
+                  </label>
+                  {loginError && <small className="error">{loginError}</small>}
+                  <button className="button" type="submit" disabled={loggingIn || doctors.length === 0}>
+                    {loggingIn ? "Signing in..." : "Sign in as doctor"}
+                  </button>
+                </form>
+                <div className="choice">
+                  <span className="eyebrow">Patient</span>
+                  <strong>Continue as a patient</strong>
+                  <span>See the sample patient's own visits, diagnoses and medication.</span>
+                  {loginError && <small className="error">{loginError}</small>}
+                  <button className="button outline" type="button" onClick={loginAsPatient} disabled={loggingIn}>
+                    Continue as demo patient
+                  </button>
+                </div>
+              </>
+            ) : (
+              (["doctor", "patient"] as const).map((role) => (
+                <a className="choice" href={`/auth/login?role=${role}`} key={role}>
+                  <span className="eyebrow">{role === "doctor" ? "Doctor" : "Patient"}</span>
+                  <strong>Log in as a {role}</strong>
+                  <span>{role === "doctor"
+                    ? "Search patients, read their history and record visits."
+                    : "See your own visits, diagnoses and medication."}</span>
+                </a>
+              ))
+            )}
+          </div>
+        )}
+        <p className="note">
+          {devLoginEnabled ? "Local demo only. Use the local demo password, not your email account password."
+            : "Both log in with Google. All patient data here is made up."}
+        </p>
+      </main>
+    </>
   );
 }
 

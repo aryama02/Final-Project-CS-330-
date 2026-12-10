@@ -27,16 +27,16 @@ function PatientList({ me }: { me: Me }) {
     <section>
       <div className="title-row">
         <div>
+          <p className="eyebrow">{me.doctor?.department}</p>
           <h1>Patients</h1>
-          <p className="muted">{me.doctor?.title}, {me.doctor?.department}</p>
+          <p className="lede">
+            Search by patient ID, name, or phone before registering someone new. Open a chart to see visits recorded by any department.
+          </p>
         </div>
-        {!adding && <button onClick={() => setAdding(true)}>New patient</button>}
+        {!adding && <button className="button" onClick={() => setAdding(true)}>New patient</button>}
       </div>
 
       {adding && <PatientForm onCancel={() => setAdding(false)} />}
-      <p className="muted">
-        Search by patient ID, name, or phone before registering someone new. Open a chart to see visits recorded by any department.
-      </p>
 
       <form className="search" onSubmit={onSearch}>
         <input
@@ -45,8 +45,8 @@ function PatientList({ me }: { me: Me }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <button type="submit">Search</button>
-        {query && <button type="button" className="plain" onClick={() => { setQuery(""); search(); }}>Clear</button>}
+        <button className="button" type="submit">Search</button>
+        {query && <button type="button" className="button outline" onClick={() => { setQuery(""); search(); }}>Clear</button>}
       </form>
 
       {error && <p className="error">{error}</p>}
@@ -58,17 +58,17 @@ function PatientList({ me }: { me: Me }) {
         <tbody>
           {patients.map((p) => (
             <tr key={p.id}>
-              <td><a href={`#/patients/${p.id}`}>{p.patientNumber}</a></td>
+              <td className="mono"><a href={`#/patients/${p.id}`}>{p.patientNumber}</a></td>
               <td><a href={`#/patients/${p.id}`}>{p.firstName} {p.lastName}</a></td>
-              <td>{p.age}</td>
+              <td className="mono">{p.age}</td>
               <td className="patient-address">{p.address || "-"}</td>
-              <td>{p.phone}</td>
+              <td className="mono">{p.phone}</td>
               <td>{p.visitCount > 0 ? `Returning · ${p.visitCount} visit${p.visitCount === 1 ? "" : "s"}` : "No prior visits"}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      {patients.length === 0 && !error && <p className="muted">No patients match that search.</p>}
+      {patients.length === 0 && !error && <p className="note">No patients match that search.</p>}
     </section>
   );
 }
