@@ -105,7 +105,7 @@ def main():
         for _ in range(count):
             first, last = fake.first_name(), fake.last_name()
             doctors.append({
-                "email": f"{first[0]}{last}@medicore.example".lower(),
+                "email": f"{first[0]}{last}@norsecare.example".lower(),
                 "name": f"Dr. {first} {last}",
                 "department": department,
                 "title": title,
@@ -160,6 +160,13 @@ def main():
     write("doctors.csv", doctors)
     write("patients.csv", patients)
     write("visits.csv", visits)
+    write("doctor_accounts.csv", [
+        {"name": d["name"], "email": d["email"], "password": "norsecare123"} for d in doctors
+    ])
+    write("patient_accounts.csv", [
+        {"name": f"{p['first_name']} {p['last_name']}", "email": p["email"], "password": "norsecare123"}
+        for p in patients
+    ])
     print(f"{len(doctors)} doctors, {len(patients)} patients, {len(visits)} visits")
 
 

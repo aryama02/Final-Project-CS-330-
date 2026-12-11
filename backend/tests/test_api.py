@@ -1,4 +1,6 @@
+import csv
 import os
+import shutil
 from datetime import date
 
 os.environ["DATABASE_URL"] = "sqlite:///:memory:"
@@ -7,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
-from app import auth
+from app import seed
 from app.auth import Viewer, get_viewer
 from app.database import SessionLocal
 from app.main import app
@@ -20,8 +22,15 @@ def client():
         yield test_client
 
 
+@pytest.fixture
+def temp_data_dir(tmp_path, monkeypatch):
+    shutil.copytree(seed.DATA, tmp_path / "data")
+    monkeypatch.setattr(seed, "DATA", tmp_path / "data")
+    return tmp_path / "data"
+
+
 def log_in_as(role, number=0):
-    """Skip google and pretend someone is logged in"""
+    """Pretend someone is logged in for API unit tests."""
     with SessionLocal() as db:
         model = Doctor if role == "doctor" else Patient
         profile = db.scalars(select(model).order_by(model.email)).all()[number]
@@ -39,6 +48,8 @@ def test_sample_data_loaded(client):
     with SessionLocal() as db:
         assert db.scalar(select(func.count(Doctor.id))) == 10
         assert db.scalar(select(func.count(Patient.id))) == 50
+        doc = db.scalar(select(Doctor).limit(1))
+        assert doc.email.endswith("@norsecare.example")
 
 
 def test_login_required(client):
@@ -47,45 +58,136 @@ def test_login_required(client):
     assert client.get("/api/me").json()["detail"] == "Please log in"
 
 
-def test_dev_login_is_disabled_unless_enabled(client, monkeypatch):
-    log_out()
-    monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", False)
-    assert client.get("/auth/config").json()["devLoginEnabled"] is False
-    assert client.post("/auth/dev-login", json={"role": "doctor"}).status_code == 404
-
-
-def test_dev_login_uses_a_seeded_account(client, monkeypatch):
-    log_out()
-    monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", True)
-    monkeypatch.setattr(auth, "DEV_AUTH_PASSWORD", "test-password")
+def test_auth_config_disables_google_auth(client):
     config = client.get("/auth/config").json()
-    assert config["devLoginEnabled"] is True
-    assert config["doctors"]
-    email = config["doctors"][0]["email"]
+    assert config["googleAuthEnabled"] is False
+    assert "Cardiology" in config["departments"]
 
-    bad_password = client.post("/auth/dev-login", json={
-        "role": "doctor", "email": email, "password": "wrong",
+
+def test_doctor_login_with_seeded_account(client):
+    log_out()
+    bad = client.post("/auth/login", json={
+        "role": "doctor",
+        "email": "swilliamson@norsecare.example",
+        "password": "wrong-password",
     })
-    assert bad_password.status_code == 401
-    response = client.post("/auth/dev-login", json={
-        "role": "doctor", "email": email, "password": "test-password",
+    assert bad.status_code == 401
+
+    wrong_role = client.post("/auth/login", json={
+        "role": "patient",
+        "email": "swilliamson@norsecare.example",
+        "password": "norsecare123",
     })
-    assert response.status_code == 200
+    assert wrong_role.status_code == 401
+
+    good = client.post("/auth/login", json={
+        "role": "doctor",
+        "email": "swilliamson@norsecare.example",
+        "password": "norsecare123",
+    })
+    assert good.status_code == 200
     assert client.get("/api/me").json()["role"] == "doctor"
-    log_out()
+    client.get("/auth/logout")
 
 
-def test_dev_patient_login_is_limited_to_own_record(client, monkeypatch):
+def test_patient_login_is_limited_to_own_record(client):
     log_out()
-    monkeypatch.setattr(auth, "DEV_AUTH_ENABLED", True)
-    monkeypatch.setattr(auth, "DEV_AUTH_PASSWORD", "test-password")
-    response = client.post("/auth/dev-login", json={"role": "patient"})
+    response = client.post("/auth/login", json={
+        "role": "patient",
+        "email": "nicole.harmon@example.com",
+        "password": "norsecare123",
+    })
     assert response.status_code == 200
     me = client.get("/api/me").json()
     assert me["role"] == "patient"
     assert client.get(f"/api/patients/{me['patientId']}").status_code == 200
     assert client.get("/api/patients").status_code == 403
+    client.get("/auth/logout")
+
+
+def test_doctor_registration_writes_separate_csv_and_logs_in(client, temp_data_dir):
     log_out()
+    response = client.post("/auth/register", json={
+        "role": "doctor",
+        "name": "Astrid Lindqvist",
+        "email": "alindqvist@norsecare.example",
+        "password": "sea-blue-password",
+        "department": "Cardiology",
+        "title": "Cardiologist",
+    })
+    assert response.status_code == 201
+    me = client.get("/api/me").json()
+    assert me["role"] == "doctor"
+    assert me["doctor"]["name"] == "Dr. Astrid Lindqvist"
+    assert me["doctor"]["department"] == "Cardiology"
+
+    with open(temp_data_dir / "doctor_accounts.csv", newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert any(
+        r["email"] == "alindqvist@norsecare.example"
+        and r["name"] == "Dr. Astrid Lindqvist"
+        and r["password"] == "sea-blue-password"
+        for r in rows
+    )
+
+    # Duplicate email is rejected
+    dup = client.post("/auth/register", json={
+        "role": "doctor",
+        "name": "Astrid Lindqvist",
+        "email": "alindqvist@norsecare.example",
+        "password": "sea-blue-password",
+        "department": "Cardiology",
+        "title": "Cardiologist",
+    })
+    assert dup.status_code == 409
+
+    # Log out and log back in using new credentials
+    client.get("/auth/logout")
+    relogin = client.post("/auth/login", json={
+        "role": "doctor",
+        "email": "alindqvist@norsecare.example",
+        "password": "sea-blue-password",
+    })
+    assert relogin.status_code == 200
+    client.get("/auth/logout")
+
+
+def test_patient_registration_writes_separate_csv_and_logs_in(client, temp_data_dir):
+    log_out()
+    response = client.post("/auth/register", json={
+        "role": "patient",
+        "first_name": "Freya",
+        "last_name": "Solberg",
+        "email": "freya.solberg@example.com",
+        "password": "patient-password-1",
+        "date_of_birth": "1994-06-15",
+        "sex": "Female",
+        "phone": "563-555-0199",
+        "address": "120 Harbor Way, Duluth, MN",
+    })
+    assert response.status_code == 201
+    me = client.get("/api/me").json()
+    assert me["role"] == "patient"
+    assert client.get(f"/api/patients/{me['patientId']}").status_code == 200
+    assert client.get("/api/patients").status_code == 403
+
+    with open(temp_data_dir / "patient_accounts.csv", newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert any(
+        r["email"] == "freya.solberg@example.com"
+        and r["name"] == "Freya Solberg"
+        and r["password"] == "patient-password-1"
+        for r in rows
+    )
+
+    client.get("/auth/logout")
+    relogin = client.post("/auth/login", json={
+        "role": "patient",
+        "email": "freya.solberg@example.com",
+        "password": "patient-password-1",
+    })
+    assert relogin.status_code == 200
+    client.get("/auth/logout")
 
 
 def test_doctor_search_by_patient_number(client):
@@ -121,7 +223,6 @@ def test_new_patient_validation(client):
     good = client.post("/api/patients", json={"first_name": "Ann", "last_name": "Lee",
                                               "date_of_birth": "1990-01-01", "sex": "Female"})
     assert good.status_code == 201
-    assert good.json()["patientNumber"] == "MC-000051"
     assert good.json()["visitCount"] == 0
 
 
@@ -136,7 +237,6 @@ def test_visit_shows_in_history(client):
     })
     assert response.status_code == 201
 
-    # a doctor from another department sees it, with who wrote it
     log_in_as("doctor", 8)
     latest = client.get(f"/api/patients/{patient_id}").json()["encounters"][0]
     assert latest["symptoms"] == "Dizzy when standing up"

@@ -1,39 +1,46 @@
-import os
-import secrets
+import hmac
 from dataclasses import dataclass
-from typing import Optional
+from typing import Annotated, Optional, Union
 
-from authlib.integrations.starlette_client import OAuth, OAuthError
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse
+from pydantic import Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .database import get_db
 from .models import Doctor, Patient, User, utcnow
-from .schemas import DevLogin
+from .schemas import DEPARTMENTS, DoctorRegister, LoginRequest, PatientRegister
+from .seed import (
+    append_doctor_csv,
+    append_patient_csv,
+    find_csv_account,
+    hash_password,
+    next_patient_number,
+    verify_password,
+)
 
 router = APIRouter(prefix="/auth")
-DEV_AUTH_PASSWORD = os.getenv("DEV_AUTH_PASSWORD", "")
-DEV_AUTH_ENABLED = (
-    os.getenv("DEV_AUTH_ENABLED") == "1"
-    and bool(DEV_AUTH_PASSWORD)
-    and os.getenv("HTTPS_ONLY") != "1"
-)
 
-oauth = OAuth()
-oauth.register(
-    name="google",
-    server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
-    client_id=os.getenv("GOOGLE_CLIENT_ID", ""),
-    client_secret=os.getenv("GOOGLE_CLIENT_SECRET", ""),
-    client_kwargs={"scope": "openid email profile"},
-)
+# Google OAuth is hashed out (disabled) for now so the app focuses on direct
+# email/password login and role-based account registration backed by CSV + DB.
+#
+# from authlib.integrations.starlette_client import OAuth, OAuthError
+# oauth = OAuth()
+# oauth.register(
+#     name="google",
+#     server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
+#     client_id=os.getenv("GOOGLE_CLIENT_ID", ""),
+#     client_secret=os.getenv("GOOGLE_CLIENT_SECRET", ""),
+#     client_kwargs={"scope": "openid email profile"},
+# )
+
+RegisterPayload = Annotated[Union[DoctorRegister, PatientRegister], Field(discriminator="role")]
 
 
 @dataclass
 class Viewer:
-    """The logged in user and the role they logged in as"""
+    """The logged in user and the role they logged in as."""
 
     user: User
     role: str
@@ -41,47 +48,47 @@ class Viewer:
     patient: Optional[Patient] = None
 
 
-@router.get("/login")
-async def login(request: Request, role: str = "doctor"):
-    """Send the user to Google"""
-    if role not in ("doctor", "patient"):
-        raise HTTPException(status_code=400, detail="Role must be doctor or patient")
-    request.session["login_as"] = role
-    return await oauth.google.authorize_redirect(request, request.url_for("callback"))
-
-
 @router.get("/config")
-def auth_config(db: Session = Depends(get_db)):
-    doctors = []
-    if DEV_AUTH_ENABLED:
-        doctors = [
-            {"email": doctor.email, "name": doctor.name, "department": doctor.department}
-            for doctor in db.scalars(select(Doctor).order_by(Doctor.name))
-        ]
-    return {"devLoginEnabled": DEV_AUTH_ENABLED, "doctors": doctors}
+def auth_config():
+    return {
+        "departments": DEPARTMENTS,
+        "googleAuthEnabled": False,
+        "sampleDoctorEmail": "swilliamson@norsecare.example",
+        "samplePatientEmail": "nicole.harmon@example.com",
+    }
 
 
-@router.post("/dev-login")
-def dev_login(payload: DevLogin, request: Request, db: Session = Depends(get_db)):
-    if not DEV_AUTH_ENABLED:
-        raise HTTPException(status_code=404, detail="Not found")
-
+@router.post("/login")
+def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)):
     if payload.role == "doctor":
-        password_matches = secrets.compare_digest(payload.password, DEV_AUTH_PASSWORD)
         profile = db.scalar(select(Doctor).where(Doctor.email == payload.email))
-        if not password_matches or profile is None:
-            raise HTTPException(status_code=401, detail="Invalid doctor email or demo password")
     else:
-        profile = db.scalar(select(Patient).order_by(Patient.patient_number))
-    if profile is None:
-        raise HTTPException(status_code=503, detail="No sample account is available")
+        profile = db.scalar(select(Patient).where(Patient.email == payload.email))
 
-    user = db.scalar(select(User).where(User.email == profile.email))
-    if user is None:
-        name = profile.name if payload.role == "doctor" else f"{profile.first_name} {profile.last_name}"
-        user = User(email=profile.email, name=name)
-        db.add(user)
-        db.flush()
+    if profile is None:
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
+    user = db.get(User, profile.user_id) if profile.user_id else db.scalar(select(User).where(User.email == payload.email))
+
+    authenticated = False
+    if user is not None and user.password_hash:
+        authenticated = verify_password(payload.password, user.password_hash)
+
+    if not authenticated:
+        csv_row = find_csv_account(payload.role, payload.email)
+        if csv_row and hmac.compare_digest(csv_row.get("password", ""), payload.password):
+            authenticated = True
+            if user is None:
+                name = profile.name if payload.role == "doctor" else f"{profile.first_name} {profile.last_name}"
+                user = User(email=payload.email, name=name, password_hash=hash_password(payload.password))
+                db.add(user)
+                db.flush()
+            else:
+                user.password_hash = hash_password(payload.password)
+
+    if not authenticated or user is None:
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
     user.last_login = utcnow()
     profile.user_id = user.id
     db.commit()
@@ -89,48 +96,97 @@ def dev_login(payload: DevLogin, request: Request, db: Session = Depends(get_db)
     request.session.clear()
     request.session["user_id"] = user.id
     request.session["role"] = payload.role
-    return {"ok": True}
+    return {"ok": True, "role": payload.role, "name": user.name}
 
 
-@router.get("/callback")
-async def callback(request: Request, db: Session = Depends(get_db)):
-    """Google sends the user back here"""
-    try:
-        token = await oauth.google.authorize_access_token(request)
-    except OAuthError:
-        return RedirectResponse("/?error=login-failed")
+@router.post("/register", status_code=201)
+def register(payload: RegisterPayload, request: Request, db: Session = Depends(get_db)):
+    existing_user = db.scalar(select(User).where(User.email == payload.email))
+    if existing_user is not None:
+        raise HTTPException(status_code=409, detail="An account with this email already exists")
 
-    info = token["userinfo"]
-    email = info["email"].lower()
-    role = request.session.pop("login_as", "doctor")
+    if payload.role == "doctor":
+        if db.scalar(select(Doctor).where(Doctor.email == payload.email)) is not None:
+            raise HTTPException(status_code=409, detail="A doctor account with this email already exists")
 
-    # only people already in the hospital records can log in
-    if role == "doctor":
-        profile = db.scalar(select(Doctor).where(Doctor.email == email))
-    else:
-        profile = db.scalar(select(Patient).where(Patient.email == email))
-    if profile is None:
-        return RedirectResponse(f"/?error=not-a-{role}")
-
-    user = db.scalar(select(User).where(User.email == email))
-    if user is None:
-        user = User(email=email, name=info.get("name", email))
+        display_name = payload.name if payload.name.lower().startswith("dr.") else f"Dr. {payload.name}"
+        user = User(
+            email=payload.email,
+            name=display_name,
+            password_hash=hash_password(payload.password),
+            last_login=utcnow(),
+        )
         db.add(user)
-    user.picture = info.get("picture", "")
-    user.last_login = utcnow()
-    db.flush()
-    profile.user_id = user.id
+        db.flush()
 
-    # keep the profile name the same as the google account
-    if role == "doctor":
-        profile.name = f"Dr. {user.name}"
-    elif info.get("given_name") and info.get("family_name"):
-        profile.first_name, profile.last_name = info["given_name"], info["family_name"]
-    db.commit()
+        doctor = Doctor(
+            email=payload.email,
+            name=display_name,
+            department=payload.department,
+            title=payload.title,
+            user_id=user.id,
+        )
+        db.add(doctor)
+        db.commit()
 
+        append_doctor_csv(
+            name=display_name,
+            email=payload.email,
+            password=payload.password,
+            department=payload.department,
+            title=payload.title,
+        )
+    else:
+        existing_patient = db.scalar(select(Patient).where(Patient.email == payload.email))
+        if existing_patient is not None and existing_patient.user_id is not None:
+            raise HTTPException(status_code=409, detail="A patient account with this email already exists")
+
+        full_name = f"{payload.first_name} {payload.last_name}"
+        user = User(
+            email=payload.email,
+            name=full_name,
+            password_hash=hash_password(payload.password),
+            last_login=utcnow(),
+        )
+        db.add(user)
+        db.flush()
+
+        if existing_patient is not None:
+            existing_patient.user_id = user.id
+            patient = existing_patient
+            db.commit()
+        else:
+            patient = Patient(
+                patient_number=next_patient_number(db),
+                first_name=payload.first_name,
+                last_name=payload.last_name,
+                date_of_birth=payload.date_of_birth,
+                sex=payload.sex,
+                phone=payload.phone,
+                email=payload.email,
+                address=payload.address,
+                user_id=user.id,
+            )
+            db.add(patient)
+            db.commit()
+
+        append_patient_csv(
+            name=full_name,
+            email=payload.email,
+            password=payload.password,
+            patient_number=patient.patient_number,
+            first_name=patient.first_name,
+            last_name=patient.last_name,
+            date_of_birth=patient.date_of_birth.isoformat(),
+            sex=patient.sex,
+            phone=patient.phone,
+            address=patient.address,
+        )
+
+    request.session.clear()
     request.session["user_id"] = user.id
-    request.session["role"] = role
-    return RedirectResponse("/")
+    request.session["role"] = payload.role
+    return {"ok": True, "role": payload.role, "name": user.name}
 
 
 @router.get("/logout")
@@ -140,7 +196,7 @@ def logout(request: Request):
 
 
 def get_viewer(request: Request, db: Session = Depends(get_db)) -> Viewer:
-    """Logged in user, or 401"""
+    """Logged in user, or 401."""
     user = db.get(User, request.session.get("user_id", ""))
     if user is None:
         raise HTTPException(status_code=401, detail="Please log in")
@@ -157,7 +213,7 @@ def get_viewer(request: Request, db: Session = Depends(get_db)) -> Viewer:
 
 
 def get_doctor(viewer: Viewer = Depends(get_viewer)) -> Viewer:
-    """Logged in doctor, or 403"""
+    """Logged in doctor, or 403."""
     if viewer.role != "doctor":
         raise HTTPException(status_code=403, detail="Only doctors can do this")
     return viewer

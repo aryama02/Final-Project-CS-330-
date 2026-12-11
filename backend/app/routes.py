@@ -8,6 +8,7 @@ from .auth import Viewer, get_doctor, get_viewer
 from .database import get_db
 from .models import AuditLog, Diagnosis, Encounter, Patient, Prescription, Referral
 from .schemas import DEPARTMENTS, EncounterCreate, PatientCreate
+from .seed import next_patient_number
 
 router = APIRouter(prefix="/api")
 
@@ -100,9 +101,7 @@ def list_patients(q: str = "", viewer: Viewer = Depends(get_doctor), db: Session
 
 @router.post("/patients", status_code=201)
 def create_patient(payload: PatientCreate, viewer: Viewer = Depends(get_doctor), db: Session = Depends(get_db)):
-    # one more than the highest number so far
-    highest = db.scalar(select(func.max(Patient.patient_number))) or "MC-000000"
-    patient = Patient(patient_number=f"MC-{int(highest[3:]) + 1:06d}", **payload.model_dump())
+    patient = Patient(patient_number=next_patient_number(db), **payload.model_dump())
     db.add(patient)
     db.flush()
     audit(db, viewer, "create", "patient", patient.id)

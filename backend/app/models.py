@@ -24,13 +24,14 @@ class PatientStatus(str, enum.Enum):
 
 
 class User(Base):
-    """Google account that has logged in"""
+    """Registered user account"""
 
     __tablename__ = "users"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uuid_value)
     email: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
     name: Mapped[str] = mapped_column(String(120), nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(256), default="")
     picture: Mapped[str] = mapped_column(String(500), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     last_login: Mapped[datetime] = mapped_column(DateTime, default=utcnow)

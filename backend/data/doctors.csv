@@ -1,11 +1,12 @@
 email,name,department,title
-swilliamson@medicore.example,Dr. Stephanie Williamson,Emergency,Emergency Physician
-smorales@medicore.example,Dr. Sarah Morales,Emergency,Emergency Physician
-ajensen@medicore.example,Dr. Allen Jensen,General Medicine,General Practitioner
-mwilkerson@medicore.example,Dr. Matthew Wilkerson,General Medicine,General Practitioner
-cholloway@medicore.example,Dr. Cynthia Holloway,Cardiology,Cardiologist
-dmiller@medicore.example,Dr. David Miller,Cardiology,Cardiologist
-lsanchez@medicore.example,Dr. Lindsey Sanchez,Neurology,Neurologist
-mjohnson@medicore.example,Dr. Melissa Johnson,Orthopedics,Orthopedic Surgeon
-abrown@medicore.example,Dr. Ashley Brown,Dermatology,Dermatologist
-bmcintyre@medicore.example,Dr. Brian Mcintyre,Radiology,Radiologist
+swilliamson@norsecare.example,Dr. Stephanie Williamson,Emergency,Emergency Physician
+smorales@norsecare.example,Dr. Sarah Morales,Emergency,Emergency Physician
+ajensen@norsecare.example,Dr. Allen Jensen,General Medicine,General Practitioner
+mwilkerson@norsecare.example,Dr. Matthew Wilkerson,General Medicine,General Practitioner
+cholloway@norsecare.example,Dr. Cynthia Holloway,Cardiology,Cardiologist
+dmiller@norsecare.example,Dr. David Miller,Cardiology,Cardiologist
+lsanchez@norsecare.example,Dr. Lindsey Sanchez,Neurology,Neurologist
+mjohnson@norsecare.example,Dr. Melissa Johnson,Orthopedics,Orthopedic Surgeon
+abrown@norsecare.example,Dr. Ashley Brown,Dermatology,Dermatologist
+bmcintyre@norsecare.example,Dr. Brian Mcintyre,Radiology,Radiologist
+aryama02@norsecare.edu,Dr. Aryy,General Medicine,CEO

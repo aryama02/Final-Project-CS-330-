@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, ApiError } from "./api";
+import { NorseLogo } from "./components/NorseLogo";
+import AuthPage from "./pages/AuthPage";
 import Home from "./pages/Home";
 import PatientList from "./pages/PatientList";
 import PatientRecordPage from "./pages/PatientRecord";
@@ -33,15 +35,23 @@ function App() {
 
   if (loading) return <p className="page muted">Loading...</p>;
   if (error) return <p className="page error">{error}</p>;
-  if (!me) return <Home />;
+
+  if (!me) {
+    if (path === "/login/doctor") return <AuthPage key="doctor" role="doctor" />;
+    if (path === "/login/patient") return <AuthPage key="patient" role="patient" />;
+    return <Home />;
+  }
 
   return (
     <>
       <header className="topbar">
         <div className="bar">
-          <a className="wordmark" href="#/">medicore</a>
+          <a className="brand-link" href="#/">
+            <NorseLogo />
+          </a>
           <div className="who">
             {me.picture && <img src={me.picture} alt="" />}
+            <span className="role-pill">{me.role === "doctor" ? me.doctor?.department || "Doctor" : "Patient"}</span>
             <span>{me.doctor ? me.doctor.name : me.name}</span>
             <a className="button outline small" href="/auth/logout">Log out</a>
           </div>
@@ -55,7 +65,7 @@ function App() {
 function route(path: string, me: Me) {
   const match = path.match(/^\/patients\/([\w-]+)$/);
   if (match) return <PatientRecordPage key={match[1]} id={match[1]} me={me} />;
-  if (path === "/") {
+  if (path === "/" || path.startsWith("/login/")) {
     return me.role === "doctor" ? <PatientList me={me} /> : <PatientRecordPage id={me.patientId!} me={me} />;
   }
   return (

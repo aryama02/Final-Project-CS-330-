@@ -1,32 +1,18 @@
-# MediCore
+# Norse Care
 
 A hospital record system where doctors from different departments share one medical history for each patient.
 
-- A doctor logs in with Google, searches for a patient by patient ID or name, and sees every earlier visit no matter which department recorded it.
+- A doctor signs in or opens a new doctor account, searches for a patient by patient ID or name, and sees every earlier visit no matter which department recorded it.
 - A doctor can register a new patient and add a visit with symptoms, diagnosis, medication and a referral to another department.
-- A patient logs in with Google and sees only their own visit history.
+- A patient signs in or opens a new patient account and sees only their own visit history.
 
-All patient data in this project is made up. It comes from `backend/data`, which is made by `backend/scripts/make_sample_data.py`: 10 doctors, 50 patients and their visits.
+All patient data in this project is made up. It comes from `backend/data`, which is made by `backend/scripts/make_sample_data.py`: 10 doctors, 50 patients and their visits. Registered doctor and patient credentials (`name`, `email`, `password`) are stored separately in `backend/data/doctor_accounts.csv` and `backend/data/patient_accounts.csv`.
 
 ## Stack
 
 - Backend: FastAPI and SQLAlchemy, with SQLite locally or PostgreSQL through `DATABASE_URL`
-- Login: Google through Authlib
-- Frontend: React and TypeScript with Vite
-
-## Google login setup
-
-1. In the Google Cloud console, create an OAuth client of type "Web application".
-2. Add these authorized redirect URIs:
-   - `http://localhost:5173/auth/callback` for local development
-   - `https://<your-render-app>.onrender.com/auth/callback` once deployed
-3. Copy `backend/.env.example` to `backend/.env` and fill it in:
-   - `SECRET_KEY`: any long random string
-   - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from the OAuth client
-   - `DEMO_DOCTOR_EMAIL`: a Google account that can log in as a doctor
-   - `DEMO_PATIENT_EMAIL`: a Google account that can log in as a patient
-
-Only emails that are already in the doctors or patients table can log in. The two demo emails are added when the app starts.
+- Login: Direct email & password login and role-based signup (Google OAuth disabled for now)
+- Frontend: React, TypeScript, Vite, and Three.js (3D landing page)
 
 ## Running it locally
 
@@ -48,9 +34,11 @@ npm run dev
 
 Then open http://localhost:5173. The frontend sends `/api` and `/auth` requests to the backend.
 
-For local testing without Google OAuth, set `DEV_AUTH_ENABLED=1` and `DEV_AUTH_PASSWORD=local-demo-only` in `backend/.env`, then restart the backend. The home page will let you choose a sample doctor by email and sign in with that local demo password. This password is not your email password. Keep demo auth disabled outside local development; Google login remains available when the flag is off.
+Sample credentials (`norsecare123` for seeded accounts):
+- Doctor: `swilliamson@norsecare.example`
+- Patient: `nicole.harmon@example.com`
 
-To start over with fresh sample data, delete `backend/medicore.db` and start the backend again.
+To start over with fresh sample data, delete `backend/norsecare.db` and start the backend again.
 
 ## Tests
 

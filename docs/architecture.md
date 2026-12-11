@@ -1,12 +1,12 @@
-# How MediCore is put together
+# How Norse Care is put together
 
 ## Tables
 
 | Table | What it holds |
 |---|---|
-| users | Google accounts that have logged in |
-| doctors | Name, email, department and title. Linked to a user after their first login |
-| patients | Patient ID like MC-000012, personal details, status. Linked to a user if the patient logs in |
+| users | Registered user accounts (email, name, password hash) |
+| doctors | Name, email, department and title. Linked to a user |
+| patients | Patient ID like MC-000012, personal details, status. Linked to a user |
 | encounters | One visit: patient, doctor, department, date, symptoms, notes |
 | diagnoses | Diagnoses made during a visit |
 | prescriptions | Medication, dosage, frequency and duration from a visit |
@@ -26,7 +26,9 @@ Age is calculated from date of birth. The doctor directory shows contact details
 
 | Method | Path | Who |
 |---|---|---|
-| GET | `/auth/login?role=doctor` or `role=patient` | anyone |
+| GET | `/auth/config` | anyone |
+| POST | `/auth/login` | anyone (doctor or patient email + password) |
+| POST | `/auth/register` | anyone (creates new doctor or patient account and updates CSV) |
 | GET | `/auth/logout` | anyone |
 | GET | `/api/me` | logged in |
 | GET | `/api/patients?q=` | doctor (search by patient ID, name or phone; includes age, address and prior-visit count) |

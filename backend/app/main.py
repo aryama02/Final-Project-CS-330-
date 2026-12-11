@@ -11,7 +11,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from . import auth, routes
 from .database import Base, SessionLocal, engine
-from .seed import link_demo_accounts, load_sample_data
+from .seed import load_sample_data
 
 STATIC = Path(__file__).parents[1] / "static"
 
@@ -21,11 +21,10 @@ async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     with SessionLocal() as db:
         load_sample_data(db)
-        link_demo_accounts(db)
     yield
 
 
-app = FastAPI(title="MediCore API", lifespan=lifespan)
+app = FastAPI(title="Norse Care API", lifespan=lifespan)
 app.add_middleware(
     SessionMiddleware,
     secret_key=os.getenv("SECRET_KEY") or secrets.token_hex(),

@@ -7,7 +7,7 @@ from sqlalchemy.pool import StaticPool
 
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./medicore.db")
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./norsecare.db")
 
 # some hosts give postgres:// but sqlalchemy wants the driver name
 if DATABASE_URL.startswith("postgres://"):

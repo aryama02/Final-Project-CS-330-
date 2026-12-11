@@ -1,161 +1,161 @@
 patient_number,doctor_email,occurred_at,department,symptoms,diagnosis_code,diagnosis,medication,dosage,frequency,duration,referral_department,referral_reason
-MC-000001,swilliamson@medicore.example,2024-06-17T11:30:00,Emergency,Chest pain and shortness of breath,R07.9,"Chest pain, unspecified",Aspirin,81 mg,Once daily,30 days,Cardiology,Check heart after chest pain
-MC-000001,dmiller@medicore.example,2024-08-04T11:00:00,Cardiology,Heart palpitations at night,R00.2,Palpitations,,,,,Radiology,Chest imaging before stress test
-MC-000001,bmcintyre@medicore.example,2025-07-02T10:15:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000002,swilliamson@medicore.example,2022-03-21T16:15:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
-MC-000002,mjohnson@medicore.example,2023-01-14T14:15:00,Orthopedics,"Wrist cast check, pain is less",S52.5,Fracture of lower end of radius,,,,,,
-MC-000003,smorales@medicore.example,2024-04-08T17:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000003,bmcintyre@medicore.example,2024-04-30T11:30:00,Radiology,Chest X-ray after cough and fever,J18.9,"Pneumonia, unspecified organism",Amoxicillin,500 mg,Three times daily,7 days,,
-MC-000004,ajensen@medicore.example,2024-10-24T17:30:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000004,mwilkerson@medicore.example,2024-12-07T17:45:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
-MC-000004,abrown@medicore.example,2025-06-15T17:00:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
-MC-000004,mwilkerson@medicore.example,2026-06-11T11:30:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
-MC-000005,smorales@medicore.example,2024-09-06T14:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000005,bmcintyre@medicore.example,2024-12-06T09:15:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
-MC-000005,mjohnson@medicore.example,2025-05-17T16:00:00,Orthopedics,Lower back pain after lifting,M54.50,Low back pain,Acetaminophen,500 mg,Every 6 hours,7 days,,
-MC-000005,mwilkerson@medicore.example,2026-06-09T14:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000006,smorales@medicore.example,2023-11-29T17:15:00,Emergency,Chest pain and shortness of breath,R07.9,"Chest pain, unspecified",Aspirin,81 mg,Once daily,30 days,Cardiology,Check heart after chest pain
-MC-000006,dmiller@medicore.example,2024-07-02T11:30:00,Cardiology,"Follow up after chest pain, ECG done",I48.91,Atrial fibrillation,Apixaban,5 mg,Twice daily,180 days,,
-MC-000006,dmiller@medicore.example,2024-12-03T12:15:00,Cardiology,"Follow up after chest pain, ECG done",I48.91,Atrial fibrillation,Apixaban,5 mg,Twice daily,180 days,,
-MC-000006,cholloway@medicore.example,2025-10-19T17:15:00,Cardiology,Blood pressure still high at home,I10,Essential hypertension,Metoprolol,25 mg,Twice daily,90 days,,
-MC-000007,smorales@medicore.example,2025-03-18T15:30:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
-MC-000007,ajensen@medicore.example,2026-03-17T17:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000007,ajensen@medicore.example,2026-08-07T10:15:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000008,smorales@medicore.example,2025-05-16T09:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000008,bmcintyre@medicore.example,2026-05-12T13:30:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
-MC-000009,swilliamson@medicore.example,2021-04-11T10:45:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
-MC-000009,mjohnson@medicore.example,2021-05-04T09:45:00,Orthopedics,"Wrist cast check, pain is less",S52.5,Fracture of lower end of radius,,,,,,
-MC-000009,mjohnson@medicore.example,2022-05-13T13:15:00,Orthopedics,Lower back pain after lifting,M54.50,Low back pain,Acetaminophen,500 mg,Every 6 hours,7 days,,
-MC-000010,swilliamson@medicore.example,2023-09-01T12:00:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000010,lsanchez@medicore.example,2024-04-18T11:15:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
-MC-000010,lsanchez@medicore.example,2024-08-10T16:00:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
-MC-000010,ajensen@medicore.example,2025-03-29T17:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000011,ajensen@medicore.example,2025-01-13T16:30:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
-MC-000011,abrown@medicore.example,2025-08-29T09:00:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
-MC-000011,ajensen@medicore.example,2026-02-01T08:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000012,mwilkerson@medicore.example,2021-12-02T16:15:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
-MC-000012,cholloway@medicore.example,2022-06-27T17:45:00,Cardiology,Heart palpitations at night,R00.2,Palpitations,,,,,Radiology,Chest imaging before stress test
-MC-000012,bmcintyre@medicore.example,2022-08-01T13:00:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000012,ajensen@medicore.example,2023-03-23T10:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000013,swilliamson@medicore.example,2021-11-24T09:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000013,bmcintyre@medicore.example,2022-03-29T13:00:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
-MC-000014,mwilkerson@medicore.example,2021-12-12T09:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000014,ajensen@medicore.example,2022-12-02T10:15:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
-MC-000015,ajensen@medicore.example,2023-02-06T15:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000015,mwilkerson@medicore.example,2023-11-15T11:30:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
-MC-000016,ajensen@medicore.example,2021-07-01T14:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000016,mwilkerson@medicore.example,2021-10-05T15:30:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
-MC-000017,mwilkerson@medicore.example,2024-10-01T09:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000017,mwilkerson@medicore.example,2025-03-30T15:30:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000018,smorales@medicore.example,2024-02-13T08:45:00,Emergency,Chest pain and shortness of breath,R07.9,"Chest pain, unspecified",Aspirin,81 mg,Once daily,30 days,Cardiology,Check heart after chest pain
-MC-000018,dmiller@medicore.example,2025-02-04T13:15:00,Cardiology,Heart palpitations at night,R00.2,Palpitations,,,,,Radiology,Chest imaging before stress test
-MC-000019,smorales@medicore.example,2021-02-24T10:15:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
-MC-000019,smorales@medicore.example,2022-01-12T10:15:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000019,lsanchez@medicore.example,2022-05-21T13:00:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
-MC-000020,swilliamson@medicore.example,2024-07-20T14:45:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
-MC-000020,mjohnson@medicore.example,2025-04-09T10:15:00,Orthopedics,"Wrist cast check, pain is less",S52.5,Fracture of lower end of radius,,,,,,
-MC-000020,ajensen@medicore.example,2025-10-25T16:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000021,smorales@medicore.example,2021-02-28T12:15:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000021,lsanchez@medicore.example,2022-02-23T14:00:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
-MC-000021,lsanchez@medicore.example,2022-05-18T13:30:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
-MC-000021,mwilkerson@medicore.example,2023-06-08T17:15:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
-MC-000021,mwilkerson@medicore.example,2023-12-04T15:15:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
-MC-000022,mwilkerson@medicore.example,2021-06-24T13:30:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000022,mwilkerson@medicore.example,2022-07-14T14:45:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
-MC-000022,abrown@medicore.example,2023-08-15T16:15:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
-MC-000022,abrown@medicore.example,2023-09-02T13:00:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
-MC-000022,ajensen@medicore.example,2024-03-19T08:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000023,mwilkerson@medicore.example,2022-04-12T17:00:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
-MC-000023,ajensen@medicore.example,2023-03-14T09:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000023,mwilkerson@medicore.example,2023-08-25T14:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000024,ajensen@medicore.example,2021-05-20T16:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000024,mwilkerson@medicore.example,2021-07-28T14:00:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
-MC-000025,smorales@medicore.example,2023-08-10T09:00:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000025,bmcintyre@medicore.example,2023-11-05T12:00:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
-MC-000025,mjohnson@medicore.example,2024-05-24T10:45:00,Orthopedics,Lower back pain after lifting,M54.50,Low back pain,Acetaminophen,500 mg,Every 6 hours,7 days,,
-MC-000025,ajensen@medicore.example,2025-03-18T17:30:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
-MC-000026,smorales@medicore.example,2023-04-01T10:15:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
-MC-000026,ajensen@medicore.example,2023-09-02T08:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000027,mwilkerson@medicore.example,2024-01-30T17:15:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
-MC-000027,dmiller@medicore.example,2024-03-15T11:30:00,Cardiology,Heart palpitations at night,R00.2,Palpitations,,,,,Radiology,Chest imaging before stress test
-MC-000027,bmcintyre@medicore.example,2024-09-25T16:00:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000027,bmcintyre@medicore.example,2025-07-19T08:00:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
-MC-000028,swilliamson@medicore.example,2023-04-06T11:00:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
-MC-000028,mjohnson@medicore.example,2024-03-28T14:30:00,Orthopedics,Knee pain when climbing stairs,M17.9,Osteoarthritis of knee,Ibuprofen,400 mg,Every 8 hours,14 days,Radiology,Knee X-ray
-MC-000028,bmcintyre@medicore.example,2024-10-19T15:30:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000029,swilliamson@medicore.example,2024-05-31T17:15:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000029,lsanchez@medicore.example,2025-02-16T09:45:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
-MC-000029,lsanchez@medicore.example,2025-10-31T16:45:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
-MC-000029,ajensen@medicore.example,2026-02-04T09:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000030,ajensen@medicore.example,2025-05-30T13:15:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000030,ajensen@medicore.example,2026-06-05T13:15:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000031,smorales@medicore.example,2021-06-16T12:00:00,Emergency,Chest pain and shortness of breath,R07.9,"Chest pain, unspecified",Aspirin,81 mg,Once daily,30 days,Cardiology,Check heart after chest pain
-MC-000031,cholloway@medicore.example,2022-03-20T14:45:00,Cardiology,"Follow up after chest pain, ECG done",I48.91,Atrial fibrillation,Apixaban,5 mg,Twice daily,180 days,,
-MC-000031,cholloway@medicore.example,2023-03-01T11:30:00,Cardiology,Blood pressure still high at home,I10,Essential hypertension,Metoprolol,25 mg,Twice daily,90 days,,
-MC-000031,dmiller@medicore.example,2023-06-27T08:15:00,Cardiology,"Follow up after chest pain, ECG done",I48.91,Atrial fibrillation,Apixaban,5 mg,Twice daily,180 days,,
-MC-000031,mwilkerson@medicore.example,2024-05-30T08:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000032,ajensen@medicore.example,2022-01-20T11:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000032,ajensen@medicore.example,2022-08-25T11:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000032,ajensen@medicore.example,2023-03-07T08:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000032,mwilkerson@medicore.example,2023-04-02T09:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000032,mwilkerson@medicore.example,2023-09-25T12:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000033,ajensen@medicore.example,2023-12-24T16:45:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000033,ajensen@medicore.example,2024-03-18T14:00:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
-MC-000033,abrown@medicore.example,2024-12-28T14:00:00,Dermatology,Acne on face and back,L70.0,Acne vulgaris,Doxycycline,100 mg,Twice daily,60 days,,
-MC-000033,abrown@medicore.example,2025-04-28T11:00:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
-MC-000033,ajensen@medicore.example,2026-05-17T16:45:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000034,smorales@medicore.example,2021-07-23T12:30:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000034,bmcintyre@medicore.example,2022-03-21T11:45:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000035,smorales@medicore.example,2024-10-12T16:00:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
-MC-000035,mjohnson@medicore.example,2024-12-10T09:00:00,Orthopedics,Knee pain when climbing stairs,M17.9,Osteoarthritis of knee,Ibuprofen,400 mg,Every 8 hours,14 days,Radiology,Knee X-ray
-MC-000035,bmcintyre@medicore.example,2025-03-23T15:30:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
-MC-000036,smorales@medicore.example,2024-07-12T17:45:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000036,lsanchez@medicore.example,2024-10-08T12:15:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
-MC-000036,ajensen@medicore.example,2025-08-11T16:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000036,ajensen@medicore.example,2025-08-24T16:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000036,mwilkerson@medicore.example,2025-11-12T17:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000037,mwilkerson@medicore.example,2023-12-08T17:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000037,ajensen@medicore.example,2025-01-05T17:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000037,ajensen@medicore.example,2025-06-18T12:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000037,mwilkerson@medicore.example,2026-06-05T09:30:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
-MC-000038,smorales@medicore.example,2025-05-02T09:30:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
-MC-000038,mjohnson@medicore.example,2025-07-13T13:00:00,Orthopedics,Knee pain when climbing stairs,M17.9,Osteoarthritis of knee,Ibuprofen,400 mg,Every 8 hours,14 days,Radiology,Knee X-ray
-MC-000038,bmcintyre@medicore.example,2026-04-14T12:15:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000039,smorales@medicore.example,2023-08-20T11:45:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
-MC-000039,mwilkerson@medicore.example,2024-04-25T16:30:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000039,mwilkerson@medicore.example,2025-05-12T17:30:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000040,smorales@medicore.example,2024-07-03T16:30:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000040,lsanchez@medicore.example,2024-08-07T09:00:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
-MC-000040,ajensen@medicore.example,2025-04-29T16:45:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000040,ajensen@medicore.example,2025-05-31T15:45:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
-MC-000041,smorales@medicore.example,2022-03-05T14:30:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000041,bmcintyre@medicore.example,2022-12-21T10:45:00,Radiology,Chest X-ray after cough and fever,J18.9,"Pneumonia, unspecified organism",Amoxicillin,500 mg,Three times daily,7 days,,
-MC-000042,mwilkerson@medicore.example,2024-01-01T17:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000042,ajensen@medicore.example,2024-09-09T10:15:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000042,ajensen@medicore.example,2025-01-12T14:30:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000042,ajensen@medicore.example,2025-07-21T08:30:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
-MC-000043,swilliamson@medicore.example,2022-09-25T09:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000043,bmcintyre@medicore.example,2023-07-20T08:30:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000044,ajensen@medicore.example,2024-03-30T08:00:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000044,ajensen@medicore.example,2025-03-10T09:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000044,ajensen@medicore.example,2025-08-25T17:30:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
-MC-000044,dmiller@medicore.example,2026-02-12T10:30:00,Cardiology,Blood pressure still high at home,I10,Essential hypertension,Metoprolol,25 mg,Twice daily,90 days,,
-MC-000045,swilliamson@medicore.example,2022-05-02T12:15:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
-MC-000045,smorales@medicore.example,2022-06-08T14:00:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000045,lsanchez@medicore.example,2023-01-16T12:45:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
-MC-000045,lsanchez@medicore.example,2023-07-10T08:00:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
-MC-000045,mwilkerson@medicore.example,2023-09-27T16:45:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
-MC-000046,swilliamson@medicore.example,2024-01-20T13:15:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
-MC-000046,bmcintyre@medicore.example,2024-10-04T17:30:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000046,bmcintyre@medicore.example,2025-10-20T15:45:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
-MC-000047,smorales@medicore.example,2022-07-19T16:45:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
-MC-000047,swilliamson@medicore.example,2023-01-02T13:30:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
-MC-000047,smorales@medicore.example,2023-05-29T17:00:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000048,smorales@medicore.example,2025-05-24T09:15:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
-MC-000048,lsanchez@medicore.example,2026-05-03T08:45:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
-MC-000048,mwilkerson@medicore.example,2026-08-16T15:00:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
-MC-000049,ajensen@medicore.example,2024-12-10T09:45:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
-MC-000049,mwilkerson@medicore.example,2025-12-23T17:00:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
-MC-000049,ajensen@medicore.example,2026-07-15T08:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000050,mwilkerson@medicore.example,2022-07-10T14:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
-MC-000050,ajensen@medicore.example,2023-02-12T11:30:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000001,swilliamson@norsecare.example,2024-06-17T11:30:00,Emergency,Chest pain and shortness of breath,R07.9,"Chest pain, unspecified",Aspirin,81 mg,Once daily,30 days,Cardiology,Check heart after chest pain
+MC-000001,dmiller@norsecare.example,2024-08-04T11:00:00,Cardiology,Heart palpitations at night,R00.2,Palpitations,,,,,Radiology,Chest imaging before stress test
+MC-000001,bmcintyre@norsecare.example,2025-07-02T10:15:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000002,swilliamson@norsecare.example,2022-03-21T16:15:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
+MC-000002,mjohnson@norsecare.example,2023-01-14T14:15:00,Orthopedics,"Wrist cast check, pain is less",S52.5,Fracture of lower end of radius,,,,,,
+MC-000003,smorales@norsecare.example,2024-04-08T17:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000003,bmcintyre@norsecare.example,2024-04-30T11:30:00,Radiology,Chest X-ray after cough and fever,J18.9,"Pneumonia, unspecified organism",Amoxicillin,500 mg,Three times daily,7 days,,
+MC-000004,ajensen@norsecare.example,2024-10-24T17:30:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000004,mwilkerson@norsecare.example,2024-12-07T17:45:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000004,abrown@norsecare.example,2025-06-15T17:00:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
+MC-000004,mwilkerson@norsecare.example,2026-06-11T11:30:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000005,smorales@norsecare.example,2024-09-06T14:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000005,bmcintyre@norsecare.example,2024-12-06T09:15:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
+MC-000005,mjohnson@norsecare.example,2025-05-17T16:00:00,Orthopedics,Lower back pain after lifting,M54.50,Low back pain,Acetaminophen,500 mg,Every 6 hours,7 days,,
+MC-000005,mwilkerson@norsecare.example,2026-06-09T14:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000006,smorales@norsecare.example,2023-11-29T17:15:00,Emergency,Chest pain and shortness of breath,R07.9,"Chest pain, unspecified",Aspirin,81 mg,Once daily,30 days,Cardiology,Check heart after chest pain
+MC-000006,dmiller@norsecare.example,2024-07-02T11:30:00,Cardiology,"Follow up after chest pain, ECG done",I48.91,Atrial fibrillation,Apixaban,5 mg,Twice daily,180 days,,
+MC-000006,dmiller@norsecare.example,2024-12-03T12:15:00,Cardiology,"Follow up after chest pain, ECG done",I48.91,Atrial fibrillation,Apixaban,5 mg,Twice daily,180 days,,
+MC-000006,cholloway@norsecare.example,2025-10-19T17:15:00,Cardiology,Blood pressure still high at home,I10,Essential hypertension,Metoprolol,25 mg,Twice daily,90 days,,
+MC-000007,smorales@norsecare.example,2025-03-18T15:30:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
+MC-000007,ajensen@norsecare.example,2026-03-17T17:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000007,ajensen@norsecare.example,2026-08-07T10:15:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000008,smorales@norsecare.example,2025-05-16T09:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000008,bmcintyre@norsecare.example,2026-05-12T13:30:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
+MC-000009,swilliamson@norsecare.example,2021-04-11T10:45:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
+MC-000009,mjohnson@norsecare.example,2021-05-04T09:45:00,Orthopedics,"Wrist cast check, pain is less",S52.5,Fracture of lower end of radius,,,,,,
+MC-000009,mjohnson@norsecare.example,2022-05-13T13:15:00,Orthopedics,Lower back pain after lifting,M54.50,Low back pain,Acetaminophen,500 mg,Every 6 hours,7 days,,
+MC-000010,swilliamson@norsecare.example,2023-09-01T12:00:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000010,lsanchez@norsecare.example,2024-04-18T11:15:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
+MC-000010,lsanchez@norsecare.example,2024-08-10T16:00:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
+MC-000010,ajensen@norsecare.example,2025-03-29T17:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000011,ajensen@norsecare.example,2025-01-13T16:30:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000011,abrown@norsecare.example,2025-08-29T09:00:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
+MC-000011,ajensen@norsecare.example,2026-02-01T08:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000012,mwilkerson@norsecare.example,2021-12-02T16:15:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
+MC-000012,cholloway@norsecare.example,2022-06-27T17:45:00,Cardiology,Heart palpitations at night,R00.2,Palpitations,,,,,Radiology,Chest imaging before stress test
+MC-000012,bmcintyre@norsecare.example,2022-08-01T13:00:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000012,ajensen@norsecare.example,2023-03-23T10:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000013,swilliamson@norsecare.example,2021-11-24T09:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000013,bmcintyre@norsecare.example,2022-03-29T13:00:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
+MC-000014,mwilkerson@norsecare.example,2021-12-12T09:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000014,ajensen@norsecare.example,2022-12-02T10:15:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
+MC-000015,ajensen@norsecare.example,2023-02-06T15:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000015,mwilkerson@norsecare.example,2023-11-15T11:30:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000016,ajensen@norsecare.example,2021-07-01T14:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000016,mwilkerson@norsecare.example,2021-10-05T15:30:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
+MC-000017,mwilkerson@norsecare.example,2024-10-01T09:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000017,mwilkerson@norsecare.example,2025-03-30T15:30:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000018,smorales@norsecare.example,2024-02-13T08:45:00,Emergency,Chest pain and shortness of breath,R07.9,"Chest pain, unspecified",Aspirin,81 mg,Once daily,30 days,Cardiology,Check heart after chest pain
+MC-000018,dmiller@norsecare.example,2025-02-04T13:15:00,Cardiology,Heart palpitations at night,R00.2,Palpitations,,,,,Radiology,Chest imaging before stress test
+MC-000019,smorales@norsecare.example,2021-02-24T10:15:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
+MC-000019,smorales@norsecare.example,2022-01-12T10:15:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000019,lsanchez@norsecare.example,2022-05-21T13:00:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
+MC-000020,swilliamson@norsecare.example,2024-07-20T14:45:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
+MC-000020,mjohnson@norsecare.example,2025-04-09T10:15:00,Orthopedics,"Wrist cast check, pain is less",S52.5,Fracture of lower end of radius,,,,,,
+MC-000020,ajensen@norsecare.example,2025-10-25T16:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000021,smorales@norsecare.example,2021-02-28T12:15:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000021,lsanchez@norsecare.example,2022-02-23T14:00:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
+MC-000021,lsanchez@norsecare.example,2022-05-18T13:30:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
+MC-000021,mwilkerson@norsecare.example,2023-06-08T17:15:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
+MC-000021,mwilkerson@norsecare.example,2023-12-04T15:15:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000022,mwilkerson@norsecare.example,2021-06-24T13:30:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000022,mwilkerson@norsecare.example,2022-07-14T14:45:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000022,abrown@norsecare.example,2023-08-15T16:15:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
+MC-000022,abrown@norsecare.example,2023-09-02T13:00:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
+MC-000022,ajensen@norsecare.example,2024-03-19T08:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000023,mwilkerson@norsecare.example,2022-04-12T17:00:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
+MC-000023,ajensen@norsecare.example,2023-03-14T09:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000023,mwilkerson@norsecare.example,2023-08-25T14:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000024,ajensen@norsecare.example,2021-05-20T16:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000024,mwilkerson@norsecare.example,2021-07-28T14:00:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
+MC-000025,smorales@norsecare.example,2023-08-10T09:00:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000025,bmcintyre@norsecare.example,2023-11-05T12:00:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
+MC-000025,mjohnson@norsecare.example,2024-05-24T10:45:00,Orthopedics,Lower back pain after lifting,M54.50,Low back pain,Acetaminophen,500 mg,Every 6 hours,7 days,,
+MC-000025,ajensen@norsecare.example,2025-03-18T17:30:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
+MC-000026,smorales@norsecare.example,2023-04-01T10:15:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
+MC-000026,ajensen@norsecare.example,2023-09-02T08:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000027,mwilkerson@norsecare.example,2024-01-30T17:15:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
+MC-000027,dmiller@norsecare.example,2024-03-15T11:30:00,Cardiology,Heart palpitations at night,R00.2,Palpitations,,,,,Radiology,Chest imaging before stress test
+MC-000027,bmcintyre@norsecare.example,2024-09-25T16:00:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000027,bmcintyre@norsecare.example,2025-07-19T08:00:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
+MC-000028,swilliamson@norsecare.example,2023-04-06T11:00:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
+MC-000028,mjohnson@norsecare.example,2024-03-28T14:30:00,Orthopedics,Knee pain when climbing stairs,M17.9,Osteoarthritis of knee,Ibuprofen,400 mg,Every 8 hours,14 days,Radiology,Knee X-ray
+MC-000028,bmcintyre@norsecare.example,2024-10-19T15:30:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000029,swilliamson@norsecare.example,2024-05-31T17:15:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000029,lsanchez@norsecare.example,2025-02-16T09:45:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
+MC-000029,lsanchez@norsecare.example,2025-10-31T16:45:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
+MC-000029,ajensen@norsecare.example,2026-02-04T09:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000030,ajensen@norsecare.example,2025-05-30T13:15:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000030,ajensen@norsecare.example,2026-06-05T13:15:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000031,smorales@norsecare.example,2021-06-16T12:00:00,Emergency,Chest pain and shortness of breath,R07.9,"Chest pain, unspecified",Aspirin,81 mg,Once daily,30 days,Cardiology,Check heart after chest pain
+MC-000031,cholloway@norsecare.example,2022-03-20T14:45:00,Cardiology,"Follow up after chest pain, ECG done",I48.91,Atrial fibrillation,Apixaban,5 mg,Twice daily,180 days,,
+MC-000031,cholloway@norsecare.example,2023-03-01T11:30:00,Cardiology,Blood pressure still high at home,I10,Essential hypertension,Metoprolol,25 mg,Twice daily,90 days,,
+MC-000031,dmiller@norsecare.example,2023-06-27T08:15:00,Cardiology,"Follow up after chest pain, ECG done",I48.91,Atrial fibrillation,Apixaban,5 mg,Twice daily,180 days,,
+MC-000031,mwilkerson@norsecare.example,2024-05-30T08:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000032,ajensen@norsecare.example,2022-01-20T11:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000032,ajensen@norsecare.example,2022-08-25T11:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000032,ajensen@norsecare.example,2023-03-07T08:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000032,mwilkerson@norsecare.example,2023-04-02T09:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000032,mwilkerson@norsecare.example,2023-09-25T12:15:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000033,ajensen@norsecare.example,2023-12-24T16:45:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000033,ajensen@norsecare.example,2024-03-18T14:00:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000033,abrown@norsecare.example,2024-12-28T14:00:00,Dermatology,Acne on face and back,L70.0,Acne vulgaris,Doxycycline,100 mg,Twice daily,60 days,,
+MC-000033,abrown@norsecare.example,2025-04-28T11:00:00,Dermatology,Rash on arms still itchy,L20.9,Atopic dermatitis,Hydrocortisone cream 1%,Thin layer,Twice daily,14 days,,
+MC-000033,ajensen@norsecare.example,2026-05-17T16:45:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000034,smorales@norsecare.example,2021-07-23T12:30:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000034,bmcintyre@norsecare.example,2022-03-21T11:45:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000035,smorales@norsecare.example,2024-10-12T16:00:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
+MC-000035,mjohnson@norsecare.example,2024-12-10T09:00:00,Orthopedics,Knee pain when climbing stairs,M17.9,Osteoarthritis of knee,Ibuprofen,400 mg,Every 8 hours,14 days,Radiology,Knee X-ray
+MC-000035,bmcintyre@norsecare.example,2025-03-23T15:30:00,Radiology,Knee X-ray shows narrowed joint space,M17.9,Osteoarthritis of knee,,,,,Orthopedics,Review X-ray result
+MC-000036,smorales@norsecare.example,2024-07-12T17:45:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000036,lsanchez@norsecare.example,2024-10-08T12:15:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
+MC-000036,ajensen@norsecare.example,2025-08-11T16:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000036,ajensen@norsecare.example,2025-08-24T16:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000036,mwilkerson@norsecare.example,2025-11-12T17:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000037,mwilkerson@norsecare.example,2023-12-08T17:00:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000037,ajensen@norsecare.example,2025-01-05T17:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000037,ajensen@norsecare.example,2025-06-18T12:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000037,mwilkerson@norsecare.example,2026-06-05T09:30:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
+MC-000038,smorales@norsecare.example,2025-05-02T09:30:00,Emergency,"Fell on outstretched hand, wrist pain",S52.5,Fracture of lower end of radius,Ibuprofen,400 mg,Every 8 hours,10 days,Orthopedics,Cast and follow up for wrist
+MC-000038,mjohnson@norsecare.example,2025-07-13T13:00:00,Orthopedics,Knee pain when climbing stairs,M17.9,Osteoarthritis of knee,Ibuprofen,400 mg,Every 8 hours,14 days,Radiology,Knee X-ray
+MC-000038,bmcintyre@norsecare.example,2026-04-14T12:15:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000039,smorales@norsecare.example,2023-08-20T11:45:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
+MC-000039,mwilkerson@norsecare.example,2024-04-25T16:30:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000039,mwilkerson@norsecare.example,2025-05-12T17:30:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000040,smorales@norsecare.example,2024-07-03T16:30:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000040,lsanchez@norsecare.example,2024-08-07T09:00:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
+MC-000040,ajensen@norsecare.example,2025-04-29T16:45:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000040,ajensen@norsecare.example,2025-05-31T15:45:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
+MC-000041,smorales@norsecare.example,2022-03-05T14:30:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000041,bmcintyre@norsecare.example,2022-12-21T10:45:00,Radiology,Chest X-ray after cough and fever,J18.9,"Pneumonia, unspecified organism",Amoxicillin,500 mg,Three times daily,7 days,,
+MC-000042,mwilkerson@norsecare.example,2024-01-01T17:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000042,ajensen@norsecare.example,2024-09-09T10:15:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000042,ajensen@norsecare.example,2025-01-12T14:30:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000042,ajensen@norsecare.example,2025-07-21T08:30:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
+MC-000043,swilliamson@norsecare.example,2022-09-25T09:45:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000043,bmcintyre@norsecare.example,2023-07-20T08:30:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000044,ajensen@norsecare.example,2024-03-30T08:00:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000044,ajensen@norsecare.example,2025-03-10T09:45:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000044,ajensen@norsecare.example,2025-08-25T17:30:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
+MC-000044,dmiller@norsecare.example,2026-02-12T10:30:00,Cardiology,Blood pressure still high at home,I10,Essential hypertension,Metoprolol,25 mg,Twice daily,90 days,,
+MC-000045,swilliamson@norsecare.example,2022-05-02T12:15:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
+MC-000045,smorales@norsecare.example,2022-06-08T14:00:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000045,lsanchez@norsecare.example,2023-01-16T12:45:00,Neurology,Headaches twice a week with light sensitivity,G43.9,"Migraine, unspecified",Sumatriptan,50 mg,As needed,60 days,,
+MC-000045,lsanchez@norsecare.example,2023-07-10T08:00:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
+MC-000045,mwilkerson@norsecare.example,2023-09-27T16:45:00,General Medicine,"Tired all the time, thirsty, frequent urination",E11.9,Type 2 diabetes without complications,Metformin,500 mg,Twice daily,90 days,,
+MC-000046,swilliamson@norsecare.example,2024-01-20T13:15:00,Emergency,"Fell on the stairs, swollen ankle",S93.4,Sprain of ankle,Ibuprofen,400 mg,Every 8 hours,7 days,Radiology,X-ray to rule out fracture
+MC-000046,bmcintyre@norsecare.example,2024-10-04T17:30:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000046,bmcintyre@norsecare.example,2025-10-20T15:45:00,Radiology,"Ankle X-ray, no fracture seen",S93.4,Sprain of ankle,,,,,,
+MC-000047,smorales@norsecare.example,2022-07-19T16:45:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
+MC-000047,swilliamson@norsecare.example,2023-01-02T13:30:00,Emergency,Stomach pain since last night,R10.9,Unspecified abdominal pain,,,,,,
+MC-000047,smorales@norsecare.example,2023-05-29T17:00:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000048,smorales@norsecare.example,2025-05-24T09:15:00,Emergency,Sudden severe headache and blurred vision,R51.9,"Headache, unspecified",Acetaminophen,500 mg,Every 6 hours,3 days,Neurology,Follow up on severe headache
+MC-000048,lsanchez@norsecare.example,2026-05-03T08:45:00,Neurology,Short episode of shaking and confusion,G40.9,"Epilepsy, unspecified",Levetiracetam,500 mg,Twice daily,180 days,,
+MC-000048,mwilkerson@norsecare.example,2026-08-16T15:00:00,General Medicine,"Routine check, high blood pressure reading",I10,Essential hypertension,Lisinopril,10 mg,Once daily,90 days,Cardiology,Blood pressure not controlled
+MC-000049,ajensen@norsecare.example,2024-12-10T09:45:00,General Medicine,"Sore throat, runny nose, mild fever",J06.9,Acute upper respiratory infection,Acetaminophen,500 mg,Every 6 hours,5 days,,
+MC-000049,mwilkerson@norsecare.example,2025-12-23T17:00:00,General Medicine,Wheezing and short of breath when running,J45.909,"Asthma, uncomplicated",Albuterol inhaler,2 puffs,As needed,90 days,,
+MC-000049,ajensen@norsecare.example,2026-07-15T08:00:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000050,mwilkerson@norsecare.example,2022-07-10T14:30:00,General Medicine,Burning in chest after meals,K21.9,Gastro-esophageal reflux disease,Omeprazole,20 mg,Once daily,30 days,,
+MC-000050,ajensen@norsecare.example,2023-02-12T11:30:00,General Medicine,Itchy red rash on both arms,L20.9,Atopic dermatitis,,,,,Dermatology,Rash not improving
